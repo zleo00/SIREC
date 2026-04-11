@@ -1,0 +1,17 @@
+<div class="h-screen grid grid-rows-[auto_1fr] grid-cols-[auto_1fr]">
+  <aside class="row-span-2">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <header>
+    <app-header></app-header>
+  </header>
+
+  <main class="bg-gray-100 overflow-auto flex flex-col">
+    <div class="flex-1 p-4">
+      <router-outlet></router-outlet>
+    </div>
+
+    <app-footer></app-footer>
+  </main>
+</div>

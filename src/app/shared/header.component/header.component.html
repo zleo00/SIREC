@@ -1,0 +1,37 @@
+<div
+  class="h-16 px-6 flex items-center justify-end bg-white border-b border-gray-200 shadow-sm"
+>
+  <!-- CAMPANA -->
+  <button class="relative mr-6 text-gray-500 hover:text-gray-700 transition">
+    <span class="material-symbols-outlined">notifications</span>
+
+    <span
+      class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 flex items-center justify-center rounded-full"
+    >
+      3
+    </span>
+  </button>
+
+  <!-- USUARIO -->
+  <div *ngIf="user$ | async as user" class="flex items-center gap-3">
+    <!-- TEXTO -->
+    <div class="flex flex-col text-right leading-tight">
+      <span class="text-sm font-semibold text-gray-800">
+        {{ getFullName(user) }}
+      </span>
+
+      <span class="text-xs text-gray-500">
+        {{ user?.rol }}
+      </span>
+    </div>
+
+    <!-- ICONO -->
+    <div
+      class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center"
+    >
+      <span class="material-symbols-outlined text-gray-600">
+        {{ getIcon(user) }}
+      </span>
+    </div>
+  </div>
+</div>

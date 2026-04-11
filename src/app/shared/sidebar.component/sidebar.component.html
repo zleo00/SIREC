@@ -1,0 +1,102 @@
+<div
+  class="h-screen bg-[#1f3a5f] text-white flex flex-col transition-all duration-300"
+  [class.w-20]="!isExpanded"
+  [class.w-64]="isExpanded"
+  (mouseenter)="expand()"
+  (mouseleave)="collapse()"
+>
+  <!-- LOGO -->
+  <div class="flex items-center gap-3 h-16 px-4">
+    <span class="material-symbols-outlined text-2xl">school</span>
+    <span *ngIf="isExpanded" class="font-bold text-lg">SIREC</span>
+  </div>
+
+  <!-- MENÚ -->
+  <ul class="flex-1 px-3 space-y-1 text-sm">
+    <!-- TÍTULO -->
+    <p *ngIf="isExpanded" class="text-xs text-white/50 px-2 mt-2">
+      MENÚ PRINCIPAL
+    </p>
+
+    <!-- DASHBOARD (ACTIVO) -->
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/10 border-l-4 border-white"
+      >
+        <span class="material-symbols-outlined">dashboard</span>
+        <span *ngIf="isExpanded">Dashboard</span>
+      </a>
+    </li>
+
+    <!-- ITEMS -->
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition"
+      >
+        <span class="material-symbols-outlined">groups</span>
+        <span *ngIf="isExpanded">Estudiantes</span>
+      </a>
+    </li>
+
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition"
+      >
+        <span class="material-symbols-outlined">menu_book</span>
+        <span *ngIf="isExpanded">Registro Académico</span>
+      </a>
+    </li>
+
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition"
+      >
+        <span class="material-symbols-outlined">assignment</span>
+        <span *ngIf="isExpanded">Matrículas</span>
+      </a>
+    </li>
+
+    <!-- SECCIÓN -->
+    <p *ngIf="isExpanded" class="text-xs text-white/50 px-2 mt-4">
+      FINANZAS & SOPORTE
+    </p>
+
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition"
+      >
+        <span class="material-symbols-outlined">payments</span>
+        <span *ngIf="isExpanded">Pagos</span>
+      </a>
+    </li>
+
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition"
+      >
+        <span class="material-symbols-outlined">bar_chart</span>
+        <span *ngIf="isExpanded">Reportes</span>
+      </a>
+    </li>
+
+    <li>
+      <a
+        class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition"
+      >
+        <span class="material-symbols-outlined">settings</span>
+        <span *ngIf="isExpanded">Configuración</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- FOOTER -->
+  <div class="p-3 border-t border-white/10">
+    <a
+      (click)="logout()"
+      class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 transition cursor-pointer"
+    >
+      <span class="material-symbols-outlined">logout</span>
+      <span *ngIf="isExpanded">Cerrar Sesión</span>
+    </a>
+  </div>
+</div>
